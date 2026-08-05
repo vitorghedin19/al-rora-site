@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AL-RORA | Mais que um time, uma família</title>
+<meta name="description" content="Site oficial do AL-RORA, time de futebol amador de Içara - SC. Mais que um time, uma família.">
+
+<!-- Open Graph -->
+<meta property="og:title" content="AL-RORA | Mais que um time, uma família">
+<meta property="og:description" content="Site oficial do AL-RORA — futebol amador de Içara, Santa Catarina. Desde 2025.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+
+<!-- Favicon: substitua por /assets/images/favicon.png quando disponível -->
+<link rel="icon" type="image/png" href="img/logoAlrora.png">
+
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ============ CURSOR GLOW (decorativo, desktop) ============ -->
+<div class="cursor-glow" aria-hidden="true"></div>
+
+<!-- ============ PRELOADER ============ -->
+<div id="preloader" aria-hidden="true">
+  <div class="preloader-logo">AL<span>-</span>RORA</div>
+  <div class="preloader-bar"><span></span></div>
+</div>
+
+<!-- ============ HEADER ============ -->
+<header id="header" class="header">
+  <div class="container header-inner">
+    <a href="#inicio" class="logo" aria-label="AL-RORA — início">
+      <!-- Substitua por /assets/images/logo.png quando disponível -->
+      <span><img src="img/logoAlrora.png" alt="Escudo Al-rora" class="logo-img"></span>
+      <span class="logo-text">AL<em>-</em>RORA</span>
+    </a>
+
+    <nav class="nav" id="nav">
+      <ul>
+        <li><a href="#inicio" class="nav-link active">Início</a></li>
+        <li><a href="#time" class="nav-link">O Time</a></li>
+        <li><a href="#historia" class="nav-link">História</a></li>
+        <li><a href="#elenco" class="nav-link">Elenco</a></li>
+        <!--<li><a href="#conquistas" class="nav-link">Conquistas</a></li>-->
+        <li><a href="#galeria" class="nav-link">Galeria</a></li>
+        <li><a href="#noticias" class="nav-link">Notícias</a></li>
+        <li><a href="#contato" class="nav-link">Contato</a></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions">
+      <a href="#contato" class="btn btn-primary btn-sm">Faça Parte</a>
+      <button class="hamburger" id="hamburger" aria-label="Abrir menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- ============ MOBILE MENU ============ -->
+<div class="mobile-menu" id="mobile-menu">
+  <nav>
+    <ul>
+      <li><a href="#inicio" class="mobile-link">Início</a></li>
+      <li><a href="#time" class="mobile-link">O Time</a></li>
+      <li><a href="#historia" class="mobile-link">História</a></li>
+      <li><a href="#elenco" class="mobile-link">Elenco</a></li>
+     <!-- <li><a href="#conquistas" class="mobile-link">Conquistas</a></li>-->
+      <li><a href="#galeria" class="mobile-link">Galeria</a></li>
+      <li><a href="#noticias" class="mobile-link">Notícias</a></li>
+      <li><a href="#contato" class="mobile-link">Contato</a></li>
+    </ul>
+    <a href="#contato" class="btn btn-primary mobile-cta">Faça Parte</a>
+    <div class="mobile-social">
+      <a href="https://www.instagram.com/al_rora26/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+      <a href="https://contate.me/ios/5548998112131" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+    </div>
+  </nav>
+</div>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section id="inicio" class="hero">
+    <!-- Substitua o gradiente por uma foto real do time em /assets/images/hero.jpg
+         Basta adicionar: background-image: url('assets/images/hero.jpg'); no CSS (.hero) -->
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-bg-image"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-grid"></div>
+    </div>
+
+    <div class="hero-glow glow-1" aria-hidden="true"></div>
+    <div class="hero-glow glow-2" aria-hidden="true"></div>
+
+    <div class="container hero-content">
+      <p class="hero-eyebrow reveal" data-reveal>
+        <span class="dot"></span> Içara — Santa Catarina · Desde 2025
+      </p>
+      <h1 class="hero-title reveal" data-reveal>
+        <span class="line">AL<em>-</em>RORA</span>
+      </h1>
+      <p class="hero-slogan reveal" data-reveal>Mais que um time, uma família.</p>
+      <p class="hero-desc reveal" data-reveal>
+        Um projeto de futebol amador construído com união, disciplina e paixão —
+        representando Içara dentro e fora de campo.
+      </p>
+
+      <div class="hero-buttons reveal" data-reveal>
+        <a href="#time" class="btn btn-primary">
+          <span>Conheça o Time</span>
+          <i class="fa-solid fa-arrow-right"></i>
+        </a>
+        <a href="#redes" class="btn btn-outline">
+          <i class="fa-brands fa-instagram"></i>
+          <span>Acompanhe nas Redes</span>
+        </a>
+      </div>
+    </div>
+
+    <a href="#time" class="scroll-indicator" aria-label="Rolar para explorar">
+      <span>Scroll para explorar</span>
+      <div class="scroll-line"><span></span></div>
+    </a>
+  </section>
+
+  <!-- ============ SOBRE O TIME ============ -->
+  <section id="time" class="section about">
+    <div class="container about-grid">
+      <div class="about-text" data-reveal>
+        <p class="eyebrow">Nossa identidade</p>
+        <h2 class="section-title">Mais que <span class="text-gradient">um time</span></h2>
+        <p class="lead">"Mais que um time, uma família."</p>
+        <p>
+          O AL-RORA é um time de futebol amador da cidade de Içara – SC, criado com o
+          objetivo de unir amizade, organização, competitividade e paixão pelo esporte.
+        </p>
+        <p>
+          Nosso projeto vai além das quatro linhas. Buscamos construir um ambiente
+          respeitoso, comprometido e acolhedor para todos os atletas, membros da
+          comissão e pessoas envolvidas com o time.
+        </p>
+        <p>
+          Através do futebol, queremos fortalecer a união do grupo, representar bem
+          nossa cidade e evoluir constantemente como equipe dentro e fora de campo —
+          com dedicação, disciplina, respeito e a vontade de crescer juntos a cada jogo,
+          treino e desafio.
+        </p>
+        <div class="about-tags">
+          <span><i class="fa-solid fa-people-group"></i> União</span>
+          <span><i class="fa-solid fa-fire"></i> Paixão</span>
+          <span><i class="fa-solid fa-shield-halved"></i> Respeito</span>
+          <span><i class="fa-solid fa-arrow-trend-up"></i> Evolução</span>
+        </div>
+      </div>
+
+      <div class="about-media" data-reveal>
+      <div class="about-image-frame">
+        <img src="img/logoAlroraFundo.png" alt="Escudo AL-RORA" class="about-image">
+        <div class="about-image-tag">Içara — SC</div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <!-- ============ NÚMEROS DO CLUBE ============ -->
+  <section class="section stats">
+    <div class="stats-bg-number" aria-hidden="true">AR</div>
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-card" data-reveal>
+          <span class="stat-number" data-count="2025" data-suffix="">0</span>
+          <span class="stat-label">Fundação</span>
+        </div>
+        <div class="stat-card" data-reveal>
+          <!-- editável: número de atletas no elenco -->
+          <span class="stat-number" data-count="10" data-suffix="+">0</span>
+          <span class="stat-label">Atletas no Elenco</span>
+        </div>
+        <div class="stat-card" data-reveal>
+          <!-- editável: número real de competições disputadas -->
+          <span class="stat-number" data-count="1" data-suffix="">1</span>
+          <span class="stat-label">Competição Disputada <em>em 2026</em></span>
+        </div>
+        <!--<div class="stat-card" data-reveal>
+           editável: número real de títulos -->
+          <!--<span class="stat-number" data-count="0" data-suffix="">0</span>
+          <span class="stat-label">Títulos <em>(editar)</em></span>
+        </div>
+      </div>
+    </div>-->
+  </section>
+
+  <!-- ============ HISTÓRIA ============ -->
+  <section id="historia" class="section history">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Nossa trajetória</p>
+        <h2 class="section-title">Nossa <span class="text-gradient">História</span></h2>
+      </div>
+
+      <div class="timeline">
+        <div class="timeline-line" aria-hidden="true"></div>
+
+        <div class="timeline-item" data-reveal>
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="timeline-year">2025</span>
+            <h3>Fundação do AL-RORA</h3>
+            <p>Nasce o AL-RORA, em Içara - SC, com o propósito de unir amizade, disciplina e paixão pelo futebol amador.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-reveal>
+          <div class="timeline-dot"></div>
+          <div class="timeline-card">
+            <span class="timeline-year">2026</span>
+            <h3>Campeonato Agrovilla</h3>
+            <p>O time registra sua participação no Campeonato Agrovilla, mais um passo na trajetória do clube.</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-reveal>
+          <div class="timeline-dot"></div>
+          <div class="timeline-card timeline-card">
+            <span class="timeline-year">2026</span>
+            <h3>Agenda de Jogos</h3>
+            <p>AL-RORA segue com sua agenda de jogos aos sabádos buscando evolução para futuros campeonatos</p>
+          </div>
+        </div>
+
+        <div class="timeline-item" data-reveal>
+          <div class="timeline-dot"></div>
+          <div class="timeline-card timeline-editable">
+            <span class="timeline-year">2027</span>
+            <h3></h3>
+            <p>Carregando...</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ELENCO ============ -->
+  <section id="elenco" class="section squad">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Nossos atletas</p>
+        <h2 class="section-title">Nosso <span class="text-gradient">Elenco</span></h2>
+        <p class="section-sub">Cada jogador representa o comprometimento, a união e a dedicação que buscamos construir como equipe em cada jogo, treino e desafio.</p>
+      </div>
+
+      <div class="squad-filters" data-reveal role="tablist" aria-label="Filtrar elenco por posição">
+        <button class="filter-btn active" data-filter="all">Todos</button>
+        <button class="filter-btn" data-filter="goleiro">Goleiros</button>
+        <button class="filter-btn" data-filter="defensor">Defensores</button>
+        <button class="filter-btn" data-filter="alas">Alas</button>
+        <button class="filter-btn" data-filter="meio">Meio-campistas</button>
+        <button class="filter-btn" data-filter="atacante">Atacantes</button>
+      </div>
+
+      <div class="squad-grid" id="squad-grid">
+        <!-- GOLEIROS -->
+        <div class="player-card" data-position="goleiro" data-reveal>
+          <div class="player-photo"><img src="img/Atletas/Cauan.png" alt="Cauan"></div>
+          <div class="player-number">23</div>
+          <div class="player-info"><h3>Cauan</h3><p>Goleiro</p></div>
+        </div>
+        <div class="player-card" data-position="goleiro" data-reveal>
+          <div class="player-photo"><img src="img/Atletas/Guilherme.png" alt="Guilherme"></div>
+          <div class="player-number">1</div>
+          <div class="player-info"><h3>Guilherme</h3><p>Goleiro</p></div>
+        </div>
+
+        <!-- DEFENSORES -->
+        <div class="player-card" data-position="defensor" data-reveal>
+          <div class="player-photo"><img src="img/Atletas/Gabriel.png" alt="Gabriel"></div>
+          <div class="player-number">5</div>
+          <div class="player-info"><h3>Gabriel</h3><p>Zagueiro</p></div>
+        </div>
+        <div class="player-card" data-position="defensor" data-reveal>
+          <div class="player-photo"><img src="img/Atletas/Vitor.png" alt="Vitor"></div>
+          <div class="player-number">6</div>
+          <div class="player-info"><h3>Vitor</h3><p>Ala / Zagueiro</p></div>
+        </div>
+
+        <!-- ALAS -->
+        <div class="player-card" data-position="alas" data-reveal>
+          <div class="player-photo"><img src="img/Atletas/Kauan.png" alt="Kauan"></div>
+          <div class="player-number">11</div>
+          <div class="player-info"><h3>Kauan</h3><p>Ala</p></div>
+        </div>
+        <!--<div class="player-card" data-position="alas" data-reveal>
+          <div class="player-photo"><span>CA</span><i class="fa-solid fa-futbol player-icon"></i></div>
+          <div class="player-number">2</div>
+          <div class="player-info"><h3>Calebe</h3><p>Ala</p></div>
+        </div>-->
+        <div class="player-card" data-position="alas" data-reveal>
+          <div class="player-photo"><img src="img/Atletas/Kaike.png" alt="Kaike"></div>
+          <div class="player-number">14</div>
+          <div class="player-info"><h3>Kaike</h3><p>Ala / Volante</p></div>
+        </div>
+
+        <!-- MEIO-CAMPISTAS -->
+        <div class="player-card" data-position="meio" data-reveal>
+          <div class="player-photo"><img src="img/Atletas/Evandro.png" alt="Evandro"></div>
+          <div class="player-number">8</div>
+          <div class="player-info"><h3>Evandro</h3><p>Volante / Meio-campo</p></div>
+        </div>
+        <div class="player-card" data-position="meio" data-reveal>
+          <div class="player-photo"><img src="img/Atletas/Caua.png" alt="Cauã"></div>
+          <div class="player-number">10</div>
+          <div class="player-info"><h3>Cauã</h3><p>Volante / Meio-campo</p></div>
+        </div>
+        <div class="player-card" data-position="meio" data-reveal>
+          <div class="player-photo"><img src="img/Atletas/Ramires.png" alt="Ramires"></div>
+          <div class="player-number">7</div>
+          <div class="captain-badge" title="Capitão">C</div>
+          <div class="player-info"><h3>Ramires</h3><p>Meio-campo</p></div>
+        </div>
+
+        <!-- ATACANTES -->
+        <div class="player-card" data-position="atacante" data-reveal>
+          <div class="player-photo"><img src="img/Atletas/Kelvin.png" alt="Kelvin"></div>
+          <div class="player-number">9</div>
+          <div class="player-info"><h3>Kelvin</h3><p>Atacante</p></div>
+        </div>
+        <div class="player-card" data-position="atacante" data-reveal>
+          <div class="player-photo"><img src="img/Atletas/Kelvyn.png" alt="Kelvyn"></div>
+          <div class="player-number">12</div>
+          <div class="player-info"><h3>Kelvyn</h3><p>Atacante</p></div>
+        </div>
+      </div>
+
+      <!-- ===== COMISSÃO TÉCNICA ===== -->
+      <div class="staff-block">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">Bastidores</p>
+          <h2 class="section-title">Comissão <span class="text-gradient">Técnica</span></h2>
+          <p class="section-sub">Responsável pela organização, planejamento e desenvolvimento da equipe dentro e fora de campo.</p>
+        </div>
+        <div class="staff-grid">
+          <div class="staff-card" data-reveal>
+            <div class="staff-photo"><img src="img/Comissao/Gil_cropped.png" alt="Gil"></div>
+            <h3>Geovane</h3>
+            <p>Técnico</p>
+          </div>
+          <div class="staff-card" data-reveal>
+            <div class="staff-photo"><img src="img/Comissao/Diego_cropped.png" alt="Gil"></div>
+            <h3>Diego</h3>
+            <p>Auxiliar Técnico</p>
+          </div>
+          <!--<div class="staff-card" data-reveal>
+            <div class="staff-photo"><span>LE</span></div>
+            <h3>Leandro</h3>
+            <p>Preparador Físico</p>
+          </div>-->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONQUISTAS ============ -->
+  <!--<section id="conquistas" class="section achievements">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Reconhecimento</p>
+        <h2 class="section-title">Nossas <span class="text-gradient">Conquistas</span></h2>
+        <p class="section-sub">Estrutura pronta para preenchimento assim que houver resultados oficiais para divulgar.</p>
+      </div>
+
+      <div class="achievements-grid">
+        <div class="trophy-card achievement-editable" data-reveal>
+          <div class="trophy-icon"><i class="fa-solid fa-trophy"></i></div>
+          <h3>[Nome da Competição]</h3>
+          <span class="trophy-year">[Ano]</span>
+          <p>[Descrição curta da conquista — editar em index.html]</p>
+        </div>
+        <div class="trophy-card achievement-editable" data-reveal>
+          <div class="trophy-icon"><i class="fa-solid fa-medal"></i></div>
+          <h3>[Nome da Competição]</h3>
+          <span class="trophy-year">[Ano]</span>
+          <p>[Descrição curta da conquista — editar em index.html]</p>
+        </div>
+        <div class="trophy-card achievement-editable" data-reveal>
+          <div class="trophy-icon"><i class="fa-solid fa-award"></i></div>
+          <h3>[Nome da Competição]</h3>
+          <span class="trophy-year">[Ano]</span>
+          <p>[Descrição curta da conquista — editar em index.html]</p>
+        </div>
+      </div>
+    </div>
+  </section>-->
+
+  <!-- ============ GALERIA ============ -->
+  <section id="galeria" class="section gallery">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Registros</p>
+        <h2 class="section-title">Vivemos o <span class="text-gradient">Futebol</span></h2>
+        <p class="section-sub">A galeria do AL-RORA reúne registros dos nossos jogos, eventos, bastidores e momentos marcantes dentro e fora de campo.</p>
+      </div>
+
+      <!-- Substitua os placeholders por fotos reais em /img/Galeria/gallery-01.jpg ... gallery-07.jpg -->
+    <div class="masonry" id="masonry">
+      <button class="gallery-item item-tall" data-reveal data-caption="Bastidores AL-RORA">
+        <img src="img/Galeria/gallery-01.jpeg" alt="Bastidores AL-RORA" loading="lazy">
+      </button>
+      <button class="gallery-item" data-reveal data-caption="Dia de jogo">
+        <img src="img/Galeria/gallery-02.jpeg" alt="Dia de jogo" loading="lazy">
+      </button>
+      <button class="gallery-item item-wide" data-reveal data-caption="Elenco AL-RORA">
+        <img src="img/Galeria/gallery-03.jpeg" alt="Elenco AL-RORA" loading="lazy">
+      </button>
+      <button class="gallery-item" data-reveal data-caption="Treino">
+        <img src="img/Galeria/gallery-04.jpeg" alt="Treino" loading="lazy">
+      </button>
+      <button class="gallery-item item-tall" data-reveal data-caption="Campeonato Agrovilla 2026">
+        <img src="img/Galeria/gallery-05.jpeg" alt="Campeonato Agrovilla 2026" loading="lazy">
+      </button>
+      <button class="gallery-item" data-reveal data-caption="Comemoração">
+        <img src="img/Galeria/gallery-06.jpeg" alt="Comemoração" loading="lazy">
+      </button>
+      <button class="gallery-item item-wide" data-reveal data-caption="Grupo AL-RORA">
+        <img src="img/Galeria/gallery-07.jpeg" alt="Grupo AL-RORA" loading="lazy">
+      </button>
+    </div>
+    </div>
+  </section>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visualizador de imagem">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Fechar"><i class="fa-solid fa-xmark"></i></button>
+    <button class="lightbox-prev" id="lightbox-prev" aria-label="Imagem anterior"><i class="fa-solid fa-chevron-left"></i></button>
+    <div class="lightbox-content">
+      <img class="lightbox-img" id="lightbox-img" src="" alt="">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+    </div>
+    <button class="lightbox-next" id="lightbox-next" aria-label="Próxima imagem"><i class="fa-solid fa-chevron-right"></i></button>
+  </div>
+
+  <!-- ============ PRÓXIMO JOGO ============ -->
+  <section id="jogos" class="section match">
+    <div class="container">
+      <div class="match-layout">
+        <div class="match-card" data-reveal>
+          <span class="match-tag">Próximo Jogo</span>
+          <div class="match-teams">
+            <div class="match-team">
+              <div class="match-shield">AR</div>
+              <span>AL-RORA</span>
+            </div>
+            <span class="match-vs">VS</span>
+            <div class="match-team">
+              <div class="match-shield">CT</div>
+              <span>CATAÚCHO FC</span>
+            </div>
+          </div>
+          <div class="match-details">
+            <div><i class="fa-regular fa-calendar"></i> 08/08</div>
+            <div><i class="fa-regular fa-clock"></i> 16H</div>
+            <div><i class="fa-solid fa-location-dot"></i> AURORA</div>
+          </div>
+          <a href="#contato" class="btn btn-outline btn-sm">Ver Detalhes</a>
+        </div>
+
+        <div class="results-block" data-reveal>
+          <h3>Últimos Resultados</h3>
+          <div class="result-row">
+            <span>AL-RORA</span><strong>4 x 3</strong><span>MERCENÁRIOS FC</span>
+          </div>
+          <div class="result-row">
+            <span>AL-RORA</span><strong>8 x 5</strong><span>FAMÍLIA GHEDIN</span>
+          </div>
+          <div class="result-row">
+            <span>AL-RORA</span><strong>5 x 4</strong><span>MALOKA FC</span>
+          </div>
+         <!-- <p class="results-note"><i class="fa-solid fa-circle-info"></i> Resultados editáveis — inserir placar real em <code>index.html</code>.</p>-->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ NOTÍCIAS ============ -->
+  <section id="noticias" class="section news">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Fique por dentro</p>
+        <h2 class="section-title">Últimas <span class="text-gradient">Notícias</span></h2>
+      </div>
+
+      <div class="news-grid">
+        <article class="news-card" data-reveal>
+          <div class="news-image"><img src="img/Noticias/agenda.png" alt="Agenda do AL-RORA"></div>
+          <div class="news-body">
+            <span class="news-category">Agenda</span>
+            <h3>Confira a agenda do AL-RORA</h3>
+            <p>Veja as próximas partidas e programe-se para acompanhar nossa equipe.</p>
+            <a href="#jogos" class="news-link">Ler mais <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </article>
+        <article class="news-card" data-reveal>
+          <div class="news-image"><img src="img/Noticias/parceiros.png" alt="Parceiros do AL-RORA"></div>
+          <div class="news-body">
+            <span class="news-category">Parceiros</span>
+            <h3>Conheça quem apoia o AL-RORA</h3>
+            <p>Nosso projeto só é possível com o apoio de parceiros que acreditam no futebol local.</p>
+            <a href="#apoiadores" class="news-link">Ler mais <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </article>
+        <article class="news-card" data-reveal>
+          <div class="news-image"><img src="img/Noticias/bastidores.png" alt="Bastidores do AL-RORA"></div>
+          <div class="news-body">
+            <span class="news-category">Bastidores</span>
+            <h3>Por trás da camisa: os bastidores do AL-RORA</h3>
+            <p>Veja um pouco da preparação da equipe antes de mais um desafio.</p>
+            <a href="#galeria" class="news-link">Ler mais <i class="fa-solid fa-arrow-right"></i></a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ REDES SOCIAIS ============ -->
+  <section id="redes" class="section socials">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Junte-se à torcida</p>
+        <h2 class="section-title">Siga o <span class="text-gradient">AL-RORA</span></h2>
+      </div>
+
+      <div class="socials-grid">
+        <a href="https://www.instagram.com/al_rora26/" target="_blank" rel="noopener" class="social-card" data-reveal>
+          <i class="fa-brands fa-instagram"></i>
+          <span>Instagram</span>
+          <small>@al_rora26</small>
+        </a>
+        <a href="https://contate.me/ios/5548998112131" target="_blank" rel="noopener" class="social-card" data-reveal>
+          <i class="fa-brands fa-whatsapp"></i>
+          <span>WhatsApp</span>
+          <small>Fale com a gente</small>
+        </a>
+        <div class="social-card social-disabled" data-reveal>
+          <i class="fa-brands fa-tiktok"></i>
+          <span>TikTok</span>
+          <small>Em breve</small>
+        </div>
+      </div>
+
+      <div class="feed-strip" data-reveal>
+      <p class="feed-title"><i class="fa-brands fa-instagram"></i> Confira no Instagram</p>
+      <div class="elfsight-app-d0ea59e3-2718-4e27-9367-d3a0a1c0b2ad" data-elfsight-app-lazy></div>
+    </div>
+  </section>
+
+  <!-- ============ APOIADORES ============ -->
+  <section id="apoiadores" class="section sponsors">
+    <div class="container">
+      <div class="section-head" data-reveal>
+        <p class="eyebrow">Parcerias</p>
+        <h2 class="section-title">Nossos <span class="text-gradient">Apoiadores</span></h2>
+        <p class="section-sub">Através dessas parcerias, fortalecemos nossa estrutura e continuamos representando o futebol amador com organização e dedicação.</p>
+      </div>
+      <div class="sponsors-grid">
+        <a href="https://www.instagram.com/auroramaterialdeconstrucao/" target="_blank" rel="noopener" class="sponsor-card" data-reveal>
+          <i class="fa-solid fa-trowel-bricks"></i>
+          <h3>Aurora Material de Construção</h3>
+          <p>Produtos e soluções para obras, reformas e construções.</p>
+        </a>
+        <a href="https://lp.skynet.talk/" target="_blank" rel="noopener" class="sponsor-card" data-reveal>
+          <i class="fa-solid fa-headset"></i>
+          <h3>SkynetTalk</h3>
+          <p>Atendimento e vendas com Inteligência Artificial.</p>
+        </a>
+        <a href="https://www.instagram.com/tgr.elementosolar/" target="_blank" rel="noopener" class="sponsor-card" data-reveal>
+          <i class="fa-solid fa-solar-panel"></i>
+          <h3>TGR Elemento Sólar</h3>
+          <p>Manutenção elétrica e energias renováveis.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTATO ============ -->
+  <section id="contato" class="section contact">
+    <div class="container contact-grid">
+      <div class="contact-info" data-reveal>
+        <p class="eyebrow">Fale com a gente</p>
+        <h2 class="section-title">Fale com o <span class="text-gradient">AL-RORA</span></h2>
+        <p>Estamos sempre abertos para novos apoiadores, parcerias, atletas e pessoas que desejam acompanhar e fortalecer o nosso projeto.</p>
+
+        <div class="contact-list">
+          <a href="https://www.instagram.com/al_rora26/" target="_blank" rel="noopener" class="contact-item">
+            <i class="fa-brands fa-instagram"></i>
+            <div><span>Instagram</span><small>@al_rora26</small></div>
+          </a>
+          <a href="https://contate.me/ios/5548998112131" target="_blank" rel="noopener" class="contact-item">
+            <i class="fa-brands fa-whatsapp"></i>
+            <div><span>WhatsApp</span><small>Enviar mensagem</small></div>
+          </a>
+          <a href="mailto:alrora024@gmail.com?subject=Contato pelo site AL-RORA" class="contact-item">
+          <i class="fa-solid fa-envelope"></i>
+          <div><span>E-mail</span><small>alrora024@gmail.com</small></div>
+        </a>
+          <div class="contact-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <div><span>Localização</span><small>Içara — Santa Catarina</small></div>
+          </div>
+        </div>
+      </div>
+
+      <form class="contact-form" id="contact-form" data-reveal>
+        <div class="form-row">
+          <label for="cf-name">Nome</label>
+          <input type="text" id="cf-name" name="name" placeholder="Seu nome" required>
+        </div>
+        <div class="form-row">
+          <label for="cf-email">E-mail</label>
+          <input type="email" id="cf-email" name="email" placeholder="seu@email.com" required>
+        </div>
+        <div class="form-row">
+          <label for="cf-subject">Assunto</label>
+          <input type="text" id="cf-subject" name="subject" placeholder="Sobre o que você quer falar?" required>
+        </div>
+        <div class="form-row">
+          <label for="cf-message">Mensagem</label>
+          <textarea id="cf-message" name="message" rows="5" placeholder="Escreva sua mensagem..." required></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary form-submit">
+          <span>Enviar Mensagem</span>
+          <i class="fa-solid fa-paper-plane"></i>
+        </button>
+        <p class="form-note" id="form-note" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ============ CTA FINAL ============ -->
+  <section class="cta-final">
+    <div class="cta-glow" aria-hidden="true"></div>
+    <div class="container cta-content" data-reveal>
+      <h2>MAIS QUE UM TIME.<br><span class="text-gradient">UMA FAMÍLIA.</span></h2>
+      <p>Faça parte da nossa história.</p>
+      <div class="cta-buttons">
+        <a href="https://www.instagram.com/al_rora26/" target="_blank" rel="noopener" class="btn btn-primary">Seguir o AL-RORA</a>
+        <a href="#contato" class="btn btn-outline">Entrar em Contato</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      <a href="#inicio" class="logo">
+        <span class="logo-badge">AR</span>
+        <span class="logo-text">AL<em>-</em>RORA</span>
+      </a>
+      <p>Mais que um time, uma família.</p>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/al_rora26/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://contate.me/ios/5548998112131" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+      </div>
+    </div>
+
+    <nav class="footer-links">
+      <h4>Navegação</h4>
+      <a href="#inicio">Início</a>
+      <a href="#time">O Time</a>
+      <a href="#elenco">Elenco</a>
+      <a href="#galeria">Galeria</a>
+      <a href="#noticias">Notícias</a>
+      <a href="#contato">Contato</a>
+    </nav>
+
+    <div class="footer-loc">
+      <h4>Localização</h4>
+      <p><i class="fa-solid fa-location-dot"></i> Içara — Santa Catarina</p>
+      <p><i class="fa-solid fa-calendar"></i> Time fundado em 2025</p>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <p>© 2026 AL-RORA. Todos os direitos reservados.</p>
+      <p class="footer-credit">Site desenvolvido para o AL-RORA.</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ FLOATING SOCIAL BUTTON ============ -->
+<div class="floating-social" id="floating-social">
+  <button class="floating-toggle" id="floating-toggle" aria-label="Abrir redes sociais" aria-expanded="false">
+    <i class="fa-solid fa-share-nodes"></i>
+  </button>
+  <div class="floating-options">
+    <a href="https://www.instagram.com/al_rora26/" target="_blank" rel="noopener" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+    <a href="https://contate.me/ios/5548998112131" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+  </div>
+</div>
+
+<!-- ============ BACK TO TOP ============ -->
+<button class="back-to-top" id="back-to-top" aria-label="Voltar ao topo">
+  <i class="fa-solid fa-chevron-up"></i>
+</button>
+
+<script src="https://elfsightcdn.com/platform.js" async></script>
+<script src="script.js"></script>
+</body>
+</html>
