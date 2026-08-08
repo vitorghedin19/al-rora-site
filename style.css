@@ -703,7 +703,6 @@ a.contact-item:hover{ border-color: var(--border-strong); transform: translateX(
 .cta-glow{
   position:absolute; top:50%; left:50%; transform: translate(-50%,-50%);
   width: 700px; height:700px; border-radius:50%;
-  background: radial-gradient(circle, rgba(255,107,53,.14), transparent 65%);
 }
 .cta-content h2{
   font-family: var(--font-display); font-size: clamp(2.4rem, 6vw, 4.6rem); line-height:1.05;
