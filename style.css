@@ -124,7 +124,7 @@ input, textarea{ font-family: inherit; }
   color: #0a0a0a;
   box-shadow: var(--shadow-glow);
 }
-.btn-primary:hover{ transform: translateY(-3px); box-shadow: 0 16px 40px -8px rgba(255,107,53,.55); }
+.btn-primary:hover{ transform: translateY(-3px);}
 .btn-outline{
   border: 1.5px solid var(--border-strong);
   color: var(--text);
