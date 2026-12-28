@@ -204,7 +204,8 @@ h2{ font-size:clamp(1.9rem,4vw,2.9rem); line-height:1.08; font-weight:800; font-
   .proximo .miolo{ padding-block:1.75rem 5.5rem; }
   .agenda li{ grid-template-columns:4.25rem 1fr auto; gap:.75rem; }
   .palco{ --l:62vw; --passo:calc(var(--l)*.86); }
-  .topo-vitrine{ align-items:stretch; flex-direction:column; }
+  .topo-vitrine{ display:block; }
+  .topo-vitrine h2{ margin-bottom:1rem; }
   .filtros{ flex-wrap:nowrap; overflow-x:auto; margin-inline:-1.25rem; padding-inline:1.25rem; scrollbar-width:none; } .filtros button{ flex:none; }
   .ficha-corpo{ grid-template-columns:1fr; gap:0; grid-template-rows:42dvh auto; }
   .ficha-foto{ order:-1; min-height:0; } .ficha-foto>b{ font-size:44vw; } .ficha-foto .camisa{ left:27%; width:46%; top:12%; }
