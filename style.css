@@ -91,17 +91,61 @@ h2{ font-size:clamp(1.9rem,4vw,2.9rem); line-height:1.08; font-weight:800; font-
 .sobre{ background:var(--ouro); }
 .lema{ font-size:clamp(2.3rem,5.6vw,4.2rem); font-weight:900; margin:0; max-width:11ch; }
 
-/* Elenco */
-.elenco{ display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:2rem 1.25rem; }
-.retrato{ position:relative; aspect-ratio:4/5; background:var(--azul); overflow:hidden; display:flex; align-items:flex-end; justify-content:center; }
-.retrato b{ position:absolute; inset:.5rem auto auto .75rem; font-size:4.5rem; line-height:1; font-weight:900; font-stretch:110%; color:var(--ouro); font-variant-numeric:tabular-nums; }
-.retrato img{ position:relative; height:86%; width:100%; object-fit:contain; object-position:bottom; }
-.sem-foto{ align-items:center; }
-.sem-foto b{ position:static; font-size:8rem; }
-.atleta p{ margin-top:.7rem; line-height:1.35; }
-.atleta strong{ display:block; font-size:1.2rem; font-weight:800; }
-.atleta span{ color:var(--suave); }
-.sub{ font-size:1.5rem; font-weight:800; margin:3.5rem 0 1.25rem; }
+/* Elenco: o cartão tem o formato do escudo e o jogador salta para fora dele */
+.vitrine{ color:var(--branco); background:radial-gradient(60rem 34rem at 50% 58%,#2450e0,transparent 75%),var(--fundo-azul); padding-block:clamp(3rem,6vw,5rem) clamp(2.5rem,5vw,4rem); overflow:hidden; overflow:clip; }
+.topo-vitrine{ display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:1rem 2rem; }
+.topo-vitrine h2{ margin:0; }
+.filtros,.camisas{ display:flex; flex-wrap:wrap; gap:.4rem; }
+.filtros button,.camisas button{ min-height:44px; padding:0 1rem; border:1px solid #ffffff4d; border-radius:3px; background:none; font-weight:600; cursor:pointer; }
+.filtros button:hover,.camisas button:hover{ border-color:var(--branco); }
+.filtros [aria-pressed=true],.camisas [aria-pressed=true]{ background:var(--ouro); border-color:var(--ouro); color:var(--tinta); }
+.palco{ --l:clamp(230px,24vw,330px); --passo:calc(var(--l)*.9); position:relative; height:calc(var(--l)*1.62); margin-top:1rem; perspective:1300px; touch-action:pan-y; user-select:none; }
+.carta{ position:absolute; left:50%; top:0; width:var(--l); margin-left:calc(var(--l)/-2); height:100%; transform-style:preserve-3d;
+  transform:translateX(calc(var(--d)*var(--passo))) translateZ(calc(var(--a)*-170px)) rotateY(calc(var(--d)*-9deg)); transition:transform .55s cubic-bezier(.2,.8,.2,1),opacity .4s; opacity:calc(1 - var(--a)*.2); z-index:calc(10 - var(--a)); }
+.carta.longe{ opacity:0; pointer-events:none; visibility:hidden; }
+.carta button{ display:block; position:relative; width:100%; height:100%; border:0; background:none; cursor:pointer; transform-style:preserve-3d; transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)); transition:transform .18s ease-out; -webkit-tap-highlight-color:transparent; }
+.carta button:focus-visible{ outline:0; }
+.carta button:focus-visible .escudo path:first-child{ stroke:var(--branco); stroke-width:9; }
+.escudo{ position:absolute; inset:calc(var(--l)*.24) 0 auto; width:100%; aspect-ratio:300/380; overflow:visible; }
+.escudo path:first-child{ fill:#1a43cf; stroke:#6d8df0; stroke-width:1.5; transition:fill .4s,stroke .4s; }
+.no-centro .escudo path:first-child{ fill:var(--azul); stroke:var(--ouro); stroke-width:4; }
+.escudo .faixas{ fill:#ffffff24; }
+.pessoa{ position:absolute; inset:0 0 auto; height:calc(var(--l)*1.507); clip-path:url(#corte); transform:translateZ(45px); }
+.pessoa img{ position:absolute; left:50%; bottom:0; height:92%; width:auto; max-width:none; transform:translateX(-50%); filter:brightness(.72) saturate(.85); transition:filter .4s; -webkit-user-drag:none; }
+.no-centro .pessoa img{ filter:none; }
+.camisa{ position:absolute; left:14%; width:72%; top:34%; fill:#2c5af0; stroke:var(--ouro); stroke-width:3; }
+.camisa text{ font:900 92px Archivo,sans-serif; font-stretch:110%; fill:var(--ouro); stroke:none; text-anchor:middle; }
+.numero{ position:absolute; right:-7%; top:15.5%; font-size:calc(var(--l)*.3); line-height:1; font-weight:900; font-stretch:115%; color:var(--ouro); transform:translateZ(80px); font-variant-numeric:tabular-nums; text-shadow:0 2px 14px #0b2478; }
+.carta:not(.no-centro) .numero{ font-size:calc(var(--l)*.2); right:6%; }
+.nome-carta{ position:absolute; inset:auto -10% 0; text-align:center; font-size:calc(var(--l)*.17); line-height:1; font-weight:900; font-stretch:118%; letter-spacing:-.02em; transform:translateZ(90px); text-shadow:0 2px 18px #0b2478; }
+.carta:not(.no-centro) .nome-carta{ font-size:calc(var(--l)*.11); bottom:6%; }
+.comandos{ display:flex; align-items:center; justify-content:center; gap:1.5rem; margin-top:1rem; }
+.em-foco{ min-width:12.5rem; text-align:center; }
+.seta{ flex:none; width:52px; height:52px; display:grid; place-items:center; border:2px solid #ffffff80; border-radius:50%; background:none; color:inherit; cursor:pointer; }
+.seta:hover{ background:var(--ouro); border-color:var(--ouro); color:var(--tinta); }
+.seta svg{ width:24px; fill:none; stroke:currentColor; stroke-width:2.5; stroke-linecap:round; stroke-linejoin:round; }
+.camisas{ justify-content:center; margin-top:1.5rem; }
+.camisas button{ min-width:44px; padding:0 .5rem; font-weight:800; font-variant-numeric:tabular-nums; }
+
+/* Ficha do jogador */
+.ficha{ width:100vw; height:100dvh; max-width:none; max-height:none; border:0; color:var(--branco); background:radial-gradient(50rem 40rem at 72% 55%,#2450e0,transparent 75%),var(--fundo-azul); overflow:auto; }
+.ficha-corpo{ width:min(1200px,100% - 2.5rem); min-height:100%; margin-inline:auto; display:grid; grid-template-columns:1.1fr 1fr; gap:2rem 4rem; }
+.ficha-dados{ align-self:center; padding-block:2rem; }
+.ficha-posicao{ color:var(--ouro); font-weight:700; font-size:1.2rem; }
+.ficha h2{ font-size:clamp(3rem,8vw,6.5rem); font-weight:900; font-stretch:120%; line-height:.95; letter-spacing:-.03em; margin:.2rem 0 2rem; }
+.ficha-numeros{ display:grid; grid-template-columns:repeat(4,auto); justify-content:start; gap:1rem clamp(1.25rem,3vw,2.75rem); }
+.ficha-numeros div{ display:flex; flex-direction:column-reverse; justify-content:flex-end; }
+.ficha-numeros dd{ font-size:clamp(2.5rem,5vw,4rem); font-weight:800; font-stretch:112%; line-height:1; font-variant-numeric:tabular-nums; }
+.ficha-numeros dt{ line-height:1.25; margin-top:.35rem; }
+.ficha-jogo{ margin-top:2rem; padding-top:1.25rem; border-top:1px solid #ffffff40; }
+.ficha-jogo strong{ display:block; font-size:1.35rem; }
+.ficha-acoes{ display:flex; align-items:center; gap:.75rem; margin-top:2rem; }
+.fechar{ min-height:48px; padding:0 .75rem; background:none; border:0; font-weight:700; text-decoration:underline; text-underline-offset:.25em; cursor:pointer; }
+.ficha-foto{ position:relative; min-height:22rem; overflow:hidden; }
+.ficha-foto>b{ position:absolute; right:0; top:8%; font-size:clamp(9rem,26vw,22rem); line-height:.8; font-weight:900; font-stretch:110%; color:#ffffff1f; font-variant-numeric:tabular-nums; }
+.ficha-foto img{ position:absolute; inset:auto 0 0; height:88%; width:100%; object-fit:contain; object-position:bottom; view-transition-name:jogador; }
+.ficha-foto .camisa{ left:15%; width:70%; top:22%; }
+::view-transition-group(jogador){ animation-duration:.45s; animation-timing-function:cubic-bezier(.2,.8,.2,1); }
 
 /* História */
 .trofeu{ display:flex; gap:1.5rem; align-items:center; border-bottom:6px solid var(--ouro); padding-bottom:1.75rem; }
@@ -159,9 +203,14 @@ h2{ font-size:clamp(1.9rem,4vw,2.9rem); line-height:1.08; font-weight:800; font-
   .proximo{ background-size:auto 55%; background-position:right -4rem bottom -1rem; }
   .proximo .miolo{ padding-block:1.75rem 5.5rem; }
   .agenda li{ grid-template-columns:4.25rem 1fr auto; gap:.75rem; }
-  .elenco{ grid-template-columns:1fr 1fr; gap:1.5rem .75rem; }
-  .retrato b{ font-size:3rem; } .sem-foto b{ font-size:6rem; }
+  .palco{ --l:62vw; --passo:calc(var(--l)*.86); }
+  .topo-vitrine{ align-items:stretch; flex-direction:column; }
+  .filtros{ flex-wrap:nowrap; overflow-x:auto; margin-inline:-1.25rem; padding-inline:1.25rem; scrollbar-width:none; } .filtros button{ flex:none; }
+  .ficha-corpo{ grid-template-columns:1fr; gap:0; grid-template-rows:42dvh auto; }
+  .ficha-foto{ order:-1; min-height:0; } .ficha-foto>b{ font-size:44vw; } .ficha-foto .camisa{ left:27%; width:46%; top:12%; }
+  .ficha-dados{ align-self:start; padding-block:1.25rem 2rem; } .ficha h2{ margin-bottom:1.25rem; }
+  .ficha-numeros{ grid-template-columns:repeat(2,1fr); }
   .galeria{ grid-template-columns:1fr 1fr; grid-auto-rows:40vw; }
   .apoio{ grid-template-columns:1fr; }
 }
-@media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } }
+@media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } .carta,.carta button,.pessoa img{ transition:none; } }
