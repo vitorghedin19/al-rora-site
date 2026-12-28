@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AL-RORA | Mais que um time, uma família</title>
 <meta name="description" content="Site oficial do AL-RORA, time de fut7 de Içara, SC. Agenda de jogos, datas livres, resultados e elenco.">
-<meta name="theme-color" content="#1238b0">
+<meta name="theme-color" content="#070d1f">
 <meta property="og:title" content="AL-RORA | Mais que um time, uma família">
 <meta property="og:description" content="Agenda de jogos, datas livres, resultados e elenco do AL-RORA, de Içara, SC.">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:image" content="https://vitorghedin19.github.io/al-rora-site/img/compartilhar.jpg">
 <link rel="icon" type="image/png" href="img/icone.png">
-<link rel="preload" href="fontes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/saira.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -21,10 +21,10 @@
 <!-- ============ TOPO ============ -->
 <header class="topo">
   <div class="faixa-topo">
-    <a href="#inicio" class="marca"><img src="img/escudo.webp" alt="" width="32" height="39"> AL-RORA</a>
+    <a href="#inicio" class="marca"><img src="img/escudo.webp" alt="AL-RORA, início" width="56" height="68"></a>
     <nav class="menu" id="menu" aria-label="Principal">
-      <a href="#elenco">Elenco</a>
       <a href="#jogos">Jogos</a>
+      <a href="#elenco">Elenco</a>
       <a href="#historia">História</a>
       <a href="#galeria">Galeria</a>
       <a href="#apoiadores">Apoiadores</a>
@@ -37,24 +37,36 @@
 <main id="inicio">
 
   <!-- ============ ABERTURA ============
-       O nome fica entre a foto e o recorte do time, por isso passa por trás das cabeças. -->
+       Três camadas: a foto, o nome e o recorte do time. Por isso o nome passa por trás das cabeças. -->
   <section class="abertura" aria-label="AL-RORA">
     <h1 class="so-leitor">AL-RORA, time de fut7 de Içara, SC</h1>
-    <picture>
-      <source media="(max-width: 700px)" srcset="img/abertura-alto.webp" width="1200" height="1011">
-      <img src="img/abertura-largo.webp" width="2200" height="1161" alt="Time do AL-RORA reunido no campo, com o uniforme azul e a bandeira do clube" fetchpriority="high">
-    </picture>
-    <svg class="nome nome-largo" viewBox="0 0 2576 1360" aria-hidden="true"><text x="1288" y="372" text-anchor="middle" textLength="2240" lengthAdjust="spacingAndGlyphs" font-size="390">AL-RORA</text></svg>
-    <svg class="nome nome-alto" viewBox="0 0 1863 1570" aria-hidden="true"><text x="931" y="512" text-anchor="middle" textLength="1690" lengthAdjust="spacingAndGlyphs" font-size="330">AL-RORA</text></svg>
-    <picture class="frente" aria-hidden="true">
-      <source media="(max-width: 700px)" srcset="img/abertura-alto-frente.webp">
-      <img src="img/abertura-largo-frente.webp" alt="">
-    </picture>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="ouro" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dc95"/><stop offset=".55" stop-color="#d9a441"/><stop offset="1" stop-color="#9c6a1c"/></linearGradient></defs></svg>
+    <div class="cena">
+      <picture>
+        <source media="(max-width: 760px)" srcset="img/abertura-alto.webp" width="1200" height="1574">
+        <img src="img/abertura-largo.webp" width="2100" height="1698" alt="Time do AL-RORA reunido no campo, com o uniforme azul e a bandeira do clube" fetchpriority="high">
+      </picture>
+      <svg class="nome nome-largo" viewBox="0 0 2300 1860" aria-hidden="true"><text x="1150" y="742" text-anchor="middle" font-size="600" fill="url(#ouro)">AL-RORA</text></svg>
+      <svg class="nome nome-alto" viewBox="0 0 1900 2492" aria-hidden="true"><text x="950" y="1236" text-anchor="middle" font-size="690" fill="url(#ouro)">AL-RORA</text></svg>
+      <picture class="frente" aria-hidden="true">
+        <source media="(max-width: 760px)" srcset="img/abertura-alto-frente.webp">
+        <img src="img/abertura-largo-frente.webp" alt="">
+      </picture>
+    </div>
+    <div class="miolo placar-proximo" id="proximo"></div>
   </section>
 
-  <!-- ============ PRÓXIMO JOGO (vem da agenda) ============ -->
-  <section class="proximo" aria-labelledby="t-proximo">
-    <div class="miolo" id="proximo"><h2 id="t-proximo">Próximo jogo</h2></div>
+  <!-- ============ JOGOS (vêm da agenda) ============ -->
+  <section id="jogos" class="jogos" aria-labelledby="t-jogos">
+    <div class="miolo cabeca">
+      <h2 id="t-jogos">Jogos de 2027</h2>
+      <div class="filtros" id="filtros-jogos" role="group" aria-label="Filtrar os jogos"></div>
+      <div class="par-setas">
+        <button type="button" class="seta" id="jogos-antes" aria-label="Jogos anteriores"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <button type="button" class="seta" id="jogos-depois" aria-label="Próximos jogos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg></button>
+      </div>
+    </div>
+    <ol class="faixa" id="faixa" tabindex="0" aria-label="Agenda de jogos"></ol>
   </section>
 
   <!-- ============ ELENCO ============
@@ -76,62 +88,36 @@
     <div class="miolo camisas" id="camisas" role="group" aria-label="Ir para a camisa"></div>
   </section>
 
-  <!-- ============ JOGOS (vêm da agenda) ============ -->
-  <section id="jogos" class="bloco">
-    <div class="miolo jogos">
-      <div>
-        <h2>Agenda</h2>
-        <ol class="agenda" id="agenda"></ol>
-        <button type="button" class="botao vazado" id="ver-agenda" hidden></button>
-      </div>
-      <aside class="livres" id="livres" hidden>
-        <h2>Datas livres</h2>
-        <p>Tem time e quer jogar com a gente? Escolha a data e chame no WhatsApp.</p>
-        <ul id="lista-livres"></ul>
-      </aside>
-    </div>
-  </section>
-
-  <section class="bloco claro" aria-labelledby="t-resultados">
+  <!-- ============ LEMA ============ -->
+  <section class="lema" aria-label="O time">
+    <img src="img/galeria/abraco.webp" alt="Time abraçado no campo, à noite" loading="lazy" width="1400" height="933">
     <div class="miolo">
-      <h2 id="t-resultados">Resultados</h2>
-      <div id="campanha" hidden></div>
-      <ol class="resultados" id="resultados"></ol>
+      <h2>Mais que um time,<br>uma família.</h2>
+      <p>Futebol amador de Içara, SC, desde 2025. Um grupo que une amizade, compromisso e vontade de crescer junto, dentro e fora de campo.</p>
+    </div>
+  </section>
+
+  <!-- ============ CONQUISTA, RESULTADOS E HISTÓRIA ============ -->
+  <section id="historia" class="bloco">
+    <div class="miolo grade">
+      <!-- Conquista nova: copie este bloco "trofeu" e troque os textos -->
+      <div class="trofeu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14.7V17c0 .6-.5 1-1 1.2C7.9 18.8 7 20.2 7 22M14 14.7V17c0 .6.5 1 1 1.2 1.1.6 2 2 2 3.8M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zM6 9H4.5a2.5 2.5 0 0 1 0-5H6"/></svg>
+        <h2>Vice-campeão</h2>
+        <p>1º Torneio Içarense de Fut7<br><time datetime="2026-12-06">Dezembro de 2026</time></p>
+      </div>
+      <div class="painel">
+        <h2 id="t-resultados">Resultados</h2>
+        <div id="campanha" hidden></div>
+        <ol class="resultados" id="resultados"></ol>
+      </div>
       <div class="destaques" id="destaques" hidden></div>
-    </div>
-  </section>
-
-  <!-- ============ O TIME ============ -->
-  <section id="time" class="bloco sobre">
-    <div class="miolo dupla">
-      <h2 class="lema">Mais que um time, uma família.</h2>
-      <div class="texto">
-        <p>O AL-RORA é um time de futebol amador de Içara, SC, criado para unir amizade, organização, competitividade e paixão pelo esporte.</p>
-        <p>Nosso projeto vai além das quatro linhas: um ambiente respeitoso, comprometido e acolhedor para atletas, comissão e todo mundo que está com o time.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ HISTÓRIA E TROFÉUS ============ -->
-  <section id="historia" class="bloco azul">
-    <div class="miolo dupla">
-      <div class="trofeus">
-        <h2>Estante de troféus</h2>
-        <!-- Conquista nova: copie este bloco inteiro e troque os textos -->
-        <div class="trofeu">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14.7V17c0 .6-.5 1-1 1.2C7.9 18.8 7 20.2 7 22M14 14.7V17c0 .6.5 1 1 1.2 1.1.6 2 2 2 3.8M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1zM6 9H4.5a2.5 2.5 0 0 1 0-5H6"/></svg>
-          <p><strong>Vice-campeão</strong><span>1º Torneio Içarense de Fut7</span><time datetime="2026-12-06">Dezembro de 2026</time></p>
-        </div>
-      </div>
-      <div>
-        <h2>História</h2>
-        <ol class="linha">
-          <li><b>2025</b><p><strong>Nasce o AL-RORA</strong>Em Içara, para unir amizade, disciplina e paixão pelo futebol amador.</p></li>
-          <li><b>2026</b><p><strong>Campeonato Agrovilla</strong>A primeira competição do time.</p></li>
-          <li><b>2026</b><p><strong>1º Torneio Içarense de Fut7</strong>Vice-campeão no primeiro torneio da cidade.</p></li>
-          <li><b>2027</b><p><strong>Temporada cheia</strong><span id="linha-2027">Jogos marcados aos sábados, em casa e fora.</span></p></li>
-        </ol>
-      </div>
+      <ol class="linha">
+        <li><b>2025</b><strong>Nasce o AL-RORA</strong><span>Em Içara, para unir amizade e futebol.</span></li>
+        <li><b>2026</b><strong>Campeonato Agrovilla</strong><span>A primeira competição do time.</span></li>
+        <li><b>2026</b><strong>Torneio Içarense de Fut7</strong><span>Final na primeira edição.</span></li>
+        <li><b>2027</b><strong>Temporada cheia</strong><span id="linha-2027">Jogos aos sábados, em casa e fora.</span></li>
+      </ol>
     </div>
   </section>
 
@@ -156,7 +142,7 @@
   </section>
 
   <!-- ============ APOIADORES ============ -->
-  <section id="apoiadores" class="bloco claro">
+  <section id="apoiadores" class="bloco">
     <div class="miolo">
       <h2>Quem apoia o time</h2>
       <ul class="apoio">

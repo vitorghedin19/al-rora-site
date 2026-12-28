@@ -29,50 +29,25 @@ function mostrar(d) {
   const agenda = d.agenda.filter((j) => j.data >= h)
   const p = agenda[0]
   const caixa = $('proximo')
-  caixa.replaceChildren(caixa.querySelector('h2'))
   if (p) {
     const dias = Math.round((dia(p.data) - dia(h)) / 86400000)
-    const falta = dias === 0 ? 'É hoje' : dias === 1 ? 'É amanhã' : `Faltam ${dias} dias`
-    caixa.append(
-      el('p', { className: 'rival', textContent: p.adversario }),
-      el('p', { className: 'quando' }, el('strong', { textContent: escrever(p.data, { weekday: 'long', day: 'numeric', month: 'long' }) }), `, ${p.casa ? 'em casa' : 'fora de casa'}${onde(p) ? ', ' + onde(p) : ''}`),
-      el('p', { textContent: falta }),
+    caixa.replaceChildren(
+      el('p', { className: 'dias' }, el('b', { textContent: dias || 'Hoje' }), dias ? (dias === 1 ? 'dia' : 'dias') : 'é dia de jogo'),
+      el('div', {}, el('p', { className: 'rival' }, el('span', { textContent: 'AL-RORA x ' }), p.adversario), el('p', { className: 'quando', textContent: `${comeco(escrever(p.data, { weekday: 'long', day: 'numeric', month: 'long' }))}, ${p.casa ? 'em casa' : 'fora de casa'}${onde(p) ? ', ' + onde(p) : ''}` })),
+      el('a', { className: 'botao', href: '#jogos', textContent: 'Ver os jogos' }),
     )
-  } else caixa.append(el('p', { className: 'rival', textContent: 'Em breve' }))
+  } else caixa.replaceChildren(el('div', {}, el('p', { className: 'rival', textContent: 'Próximo jogo em breve' })))
 
-  const linha = (j) =>
-    el('li', {},
-      el('time', { dateTime: j.data }, el('b', { textContent: escrever(j.data, { day: '2-digit' }) }), escrever(j.data, { month: 'long' })),
-      el('div', {}, el('strong', { textContent: j.adversario }), onde(j) ? el('small', { textContent: onde(j) }) : null),
-      el('span', { className: j.casa ? 'local casa' : 'local', textContent: j.casa ? 'Em casa' : 'Fora' }),
-    )
-  const botao = $('ver-agenda')
-  let tudo = false
-  const pintar = () => {
-    $('agenda').replaceChildren(...(tudo ? agenda : agenda.slice(0, 6)).map(linha))
-    botao.hidden = agenda.length <= 6
-    botao.textContent = tudo ? 'Mostrar menos' : `Ver os ${agenda.length} jogos`
-  }
-  botao.onclick = () => ((tudo = !tudo), pintar())
-  pintar()
-  if (!agenda.length) $('agenda').append(el('li', {}, 'Nenhum jogo marcado por enquanto.'))
-
-  const livres = d.livres.filter((j) => j.data >= h)
-  $('livres').hidden = !livres.length
-  $('lista-livres').replaceChildren(
-    ...livres.map((j) => {
-      const quando = escrever(j.data, { day: 'numeric', month: 'long' })
-      return el('li', {}, el('a', { href: zap(`Olá, AL-RORA! Vi no site que o dia ${escrever(j.data, { day: '2-digit', month: '2-digit', year: 'numeric' })} está livre. Bora marcar um jogo?`), target: '_blank', rel: 'noopener' }, el('div', {}, el('b', { textContent: quando }), j.casa ? ', em casa' : ', fora'), el('span', { textContent: 'Marcar jogo' })))
-    }),
-  )
+  todosJogos = [...agenda, ...d.livres.filter((j) => j.data >= h)].sort((a, b) => a.data.localeCompare(b.data))
+  pintarFaixa(tipoJogo)
 
   const jogou = d.resultados.length > 0
-  $('t-resultados').textContent = jogou ? 'Resultados' : 'Últimos resultados de 2026'
+  $('t-resultados').textContent = jogou ? 'Resultados' : 'Últimos jogos de 2026'
   $('resultados').replaceChildren(
     ...(jogou ? d.resultados.slice(0, 6) : RESULTADOS_2026).map((j) => {
       const gols = (j.gols ?? []).map((g) => g.nome + (g.total > 1 ? ` (${g.total})` : '')).join(', ')
       const extra = [j.data && escrever(j.data, { day: 'numeric', month: 'long' }), gols && `Gols: ${gols}`, j.craque?.length && `Craque: ${j.craque.join(' e ')}`].filter(Boolean).join('. ')
-      return el('li', {}, el('span', { textContent: 'AL-RORA' }), el('span', { className: 'placar', textContent: `${j.nos} x ${j.eles}` }), el('span', { textContent: j.adversario }), extra ? el('span', { className: 'extra', textContent: extra }) : null)
+      return el('li', {}, el('span', { className: 'placar', textContent: `${j.nos} x ${j.eles}` }), el('span', { textContent: j.adversario }), extra ? el('span', { className: 'extra', textContent: extra }) : null)
     }),
   )
   $('campanha').hidden = !jogou
@@ -87,6 +62,30 @@ function mostrar(d) {
   montarElenco(d.elenco ?? [])
   if (h < '2028' && agenda.length > 1) $('linha-2027').textContent = `${agenda.length} jogos marcados, em casa e fora.`
 }
+
+/* ===== Jogos: uma faixa só, com as datas livres no meio ===== */
+const comeco = (t) => t[0].toUpperCase() + t.slice(1)
+const TIPOS = [['Todos', () => true], ['Em casa', (j) => j.adversario && j.casa], ['Fora', (j) => j.adversario && !j.casa], ['Datas livres', (j) => !j.adversario]]
+let todosJogos = []
+let tipoJogo = 0
+function pintarFaixa(t) {
+  tipoJogo = t
+  $('filtros-jogos').replaceChildren(...TIPOS.map(([nome], i) => el('button', { type: 'button', textContent: nome, ariaPressed: String(i === t), onclick: () => (pintarFaixa(i), $('filtros-jogos').children[i].focus({ preventScroll: true })) })))
+  const l = todosJogos.filter(TIPOS[t][1])
+  $('faixa').replaceChildren(
+    ...l.map((j) => {
+      const data = el('time', { dateTime: j.data }, el('b', { textContent: escrever(j.data, { day: '2-digit' }) }), escrever(j.data, { month: 'long' }))
+      if (j.adversario) return el('li', {}, el('div', { className: j.casa ? 'tile casa' : 'tile' }, data, el('strong', { textContent: j.adversario }), el('span', { textContent: [j.casa ? 'Em casa' : 'Fora', onde(j)].filter(Boolean).join(', ') })))
+      const link = zap(`Olá, AL-RORA! Vi no site que o dia ${escrever(j.data, { day: '2-digit', month: '2-digit', year: 'numeric' })} está livre. Bora marcar um jogo?`)
+      return el('li', {}, el('a', { className: 'tile livre', href: link, target: '_blank', rel: 'noopener' }, data, el('strong', { textContent: j.casa ? 'Livre, em casa' : 'Livre, fora' }), el('span', { textContent: 'Marcar jogo' })))
+    }),
+  )
+  if (!l.length) $('faixa').append(el('li', { className: 'vazio', textContent: 'Nada marcado por aqui ainda.' }))
+  $('faixa').scrollLeft = 0
+}
+const correr = (n) => $('faixa').scrollBy({ left: n * $('faixa').clientWidth * 0.8, behavior: calmo.matches ? 'auto' : 'smooth' })
+$('jogos-antes').onclick = () => correr(-1)
+$('jogos-depois').onclick = () => correr(1)
 
 /* ===== Elenco ===== */
 const COMISSAO = [
@@ -243,6 +242,11 @@ fetch(AGENDA, { signal: AbortSignal.timeout?.(8000) })
   .then((r) => (r.ok ? r.json() : Promise.reject()))
   .then((d) => mostrar({ ...d, elenco: d.elenco ?? window.RESERVA.elenco }))
   .catch(() => {}) // sem a agenda no ar, fica a cópia de reserva
+
+/* O topo fica marinho depois da abertura */
+const pintarTopo = () => document.querySelector('.topo').classList.toggle('solido', scrollY > 40)
+addEventListener('scroll', pintarTopo, { passive: true })
+pintarTopo()
 
 /* Menu do celular */
 const menu = $('menu')
