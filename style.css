@@ -181,14 +181,16 @@ h2{ font-size:clamp(2.1rem,4.4vw,3.4rem); line-height:1; font-weight:800; font-s
 .visor button{ min-height:48px; padding:0 1.1rem 0 0; background:none; border:0; color:var(--ouro); font-weight:700; cursor:pointer; }
 
 /* Apoiadores */
-.apoio{ display:grid; grid-template-columns:repeat(4,1fr); gap:.6rem; }
-.apoio li{ position:relative; aspect-ratio:5/3; display:flex; border-radius:3px; overflow:hidden; background:var(--marinho); transition:scale .35s cubic-bezier(.2,.8,.2,1); }
-.apoio li:first-child{ grid-area:span 2/span 2; aspect-ratio:auto; }
-.apoio li:has(a):hover{ scale:1.025; }
-.apoio a{ display:flex; width:100%; text-decoration:none; }
-.apoio img{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; padding:7% 8%; }
-.apoio .cheia img{ object-fit:cover; padding:0; }
-.apoio strong{ margin:auto; padding:.5rem 1rem; text-align:center; font-size:1.3rem; font-weight:700; line-height:1.2; text-wrap:balance; }
+.apoio{ display:grid; grid-template-columns:repeat(auto-fill,minmax(15rem,1fr)); gap:.6rem; }
+.apoio li{ display:flex; }
+.apoio li>*{ flex:1; padding:1.1rem 1.2rem 1.2rem; text-decoration:none; background:var(--marinho); border:1px solid var(--linha); border-radius:3px; line-height:1.4; transition:border-color .25s; }
+.apoio a:hover{ border-color:var(--ouro); }
+.apoio strong{ display:block; font-size:1.2rem; font-weight:700; line-height:1.25; margin-bottom:.3rem; }
+.apoio strong+span{ color:var(--suave); font-size:1rem; }
+.logo{ display:grid; grid-template:100%/100%; place-items:center; width:92px; height:60px; margin-bottom:.9rem; border-radius:3px; overflow:hidden; }
+.logo img{ width:100%; height:100%; object-fit:contain; padding:5px 6px; }
+.logo.cheia img{ object-fit:cover; padding:0; }
+.sigla{ border:1px solid var(--linha); color:var(--ouro); font-weight:800; font-stretch:85%; font-size:1.5rem; }
 
 /* Contato */
 .dupla{ display:grid; grid-template-columns:1fr 1fr; gap:2.5rem clamp(2rem,6vw,6rem); }
@@ -227,7 +229,7 @@ h2{ font-size:clamp(2.1rem,4.4vw,3.4rem); line-height:1; font-weight:800; font-s
   .ficha-foto{ order:-1; min-height:0; } .ficha-foto>b{ font-size:44vw; } .ficha-foto .camisa{ left:27%; width:46%; top:12%; }
   .ficha-dados{ align-self:start; padding-block:1.25rem 2rem; } .ficha h2{ margin-bottom:1.25rem; }
   .ficha-numeros{ grid-template-columns:repeat(2,1fr); }
-  .apoio{ grid-template-columns:1fr 1fr; } .apoio li:first-child{ aspect-ratio:5/3; } .apoio strong{ font-size:1.05rem; }
+  .apoio{ grid-template-columns:1fr 1fr; } .apoio li>*{ padding:.9rem; } .apoio strong{ font-size:1.05rem; margin:0; } .apoio strong+span{ display:none; }
   .conquista .miolo{ position:relative; inset:auto; padding-bottom:.5rem; } .conquista{ display:flex; flex-direction:column-reverse; } .conquista::after{ display:none; }
   .conquista{ padding-top:0; } .conquista img{ margin-top:-1.5rem; } .conquista h2{ font-size:17vw; font-stretch:76%; }
   .galeria{ grid-template-columns:1fr 1fr; grid-auto-rows:40vw; }
