@@ -67,6 +67,7 @@ function mostrar(d) {
 const comeco = (t) => t[0].toUpperCase() + t.slice(1)
 const TIPOS = [['Todos', () => true], ['Em casa', (j) => j.adversario && j.casa], ['Fora', (j) => j.adversario && !j.casa], ['Datas livres', (j) => !j.adversario]]
 let todosJogos = []
+const pedirData = (j) => zap(`Olá, AL-RORA! Vi no site que o dia ${escrever(j.data, { day: '2-digit', month: '2-digit', year: 'numeric' })} está livre. Bora marcar um jogo?`)
 let tipoJogo = 0
 function pintarFaixa(t) {
   tipoJogo = t
@@ -76,13 +77,30 @@ function pintarFaixa(t) {
     ...l.map((j) => {
       const data = el('time', { dateTime: j.data }, el('b', { textContent: escrever(j.data, { day: '2-digit' }) }), escrever(j.data, { month: 'long' }))
       if (j.adversario) return el('li', {}, el('div', { className: j.casa ? 'tile casa' : 'tile' }, data, el('strong', { textContent: j.adversario }), el('span', { textContent: [j.casa ? 'Em casa' : 'Fora', onde(j)].filter(Boolean).join(', ') })))
-      const link = zap(`Olá, AL-RORA! Vi no site que o dia ${escrever(j.data, { day: '2-digit', month: '2-digit', year: 'numeric' })} está livre. Bora marcar um jogo?`)
-      return el('li', {}, el('a', { className: 'tile livre', href: link, target: '_blank', rel: 'noopener' }, data, el('strong', { textContent: j.casa ? 'Livre, em casa' : 'Livre, fora' }), el('span', { textContent: 'Marcar jogo' })))
+      return el('li', {}, el('a', { className: 'tile livre', href: pedirData(j), target: '_blank', rel: 'noopener' }, data, el('strong', { textContent: j.casa ? 'Livre, em casa' : 'Livre, fora' }), el('span', { textContent: 'Marcar jogo' })))
     }),
   )
+  pintarAno()
   if (!l.length) $('faixa').append(el('li', { className: 'vazio', textContent: 'Nada marcado por aqui ainda.' }))
   $('faixa').scrollLeft = 0
 }
+/** Todas as datas que faltam, marcadas e livres, mês a mês. */
+function pintarAno() {
+  const livres = todosJogos.filter((j) => !j.adversario).length
+  $('ano-resumo').textContent = `${todosJogos.length - livres} jogos marcados e ${livres} ${livres === 1 ? 'data livre' : 'datas livres'}. Toque em uma data livre para marcar.`
+  $('meses').replaceChildren(
+    ...[...new Set(todosJogos.map((j) => j.data.slice(0, 7)))].map((m) =>
+      el('section', {},
+        el('h3', { textContent: comeco(escrever(m + '-01', { month: 'long' })) }),
+        el('ol', {}, ...todosJogos.filter((j) => j.data.startsWith(m)).map((j) => {
+          const partes = [el('b', { textContent: j.data.slice(8) }), el('strong', { textContent: j.adversario || 'Livre, marcar' }), el('span', { textContent: j.casa ? 'Casa' : 'Fora' })]
+          return el('li', { className: j.casa ? 'casa' : '' }, j.adversario ? el('div', {}, ...partes) : el('a', { href: pedirData(j), target: '_blank', rel: 'noopener' }, ...partes))
+        })))),
+  )
+}
+$('abrir-ano').onclick = () => ($('ano').showModal(), ($('ano').scrollTop = 0), (document.body.style.overflow = 'hidden'))
+$('fechar-ano').onclick = () => $('ano').close()
+$('ano').onclose = () => (document.body.style.overflow = '')
 const correr = (n) => $('faixa').scrollBy({ left: n * $('faixa').clientWidth * 0.8, behavior: calmo.matches ? 'auto' : 'smooth' })
 $('jogos-antes').onclick = () => correr(-1)
 $('jogos-depois').onclick = () => correr(1)

@@ -13,7 +13,7 @@
 <meta property="og:image" content="https://vitorghedin19.github.io/al-rora-site/img/compartilhar.jpg">
 <link rel="icon" type="image/png" href="img/icone.png">
 <link rel="preload" href="fontes/saira.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css?v=20261228">
+<link rel="stylesheet" href="style.css?v=20261228c">
 </head>
 <body>
 <a class="pular" href="#jogos">Pular para os jogos</a>
@@ -67,6 +67,7 @@
       </div>
     </div>
     <ol class="faixa" id="faixa" tabindex="0" aria-label="Agenda de jogos"></ol>
+    <p class="miolo"><button type="button" class="botao vazado" id="abrir-ano">Ver o ano inteiro</button></p>
   </section>
 
   <!-- ============ ELENCO ============
@@ -196,6 +197,17 @@
   </div>
 </footer>
 
+<dialog class="ano" id="ano" aria-labelledby="t-ano">
+  <div class="miolo">
+    <div class="ano-topo">
+      <h2 id="t-ano">Agenda completa</h2>
+      <button type="button" class="botao vazado" id="fechar-ano">Fechar</button>
+    </div>
+    <p id="ano-resumo"></p>
+    <div class="meses" id="meses"></div>
+  </div>
+</dialog>
+
 <dialog class="ficha" id="ficha" aria-labelledby="ficha-nome">
   <div class="ficha-corpo">
     <div class="ficha-dados">
@@ -219,7 +231,7 @@
   <div><button type="button" id="visor-antes">Anterior</button><button type="button" id="visor-depois">Próxima</button><button type="button" id="visor-fechar">Fechar</button></div>
 </dialog>
 
-<script src="reserva.js?v=20261228b"></script>
-<script src="script.js?v=20261228"></script>
+<script src="reserva.js?v=20261228c"></script>
+<script src="script.js?v=20261228c"></script>
 </body>
 </html>
