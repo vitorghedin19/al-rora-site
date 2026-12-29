@@ -6,9 +6,9 @@ const FOTOS = { Girlao: 'guilherme', Ghedin: 'gabriel', Vitor: 'vitor', Kelvyn: 
 const CAPITAO = 'Ramires'
 /* Aparecem até sair o primeiro resultado lançado na agenda. */
 const RESULTADOS_2026 = [
-  { adversario: 'The Strongest 4ª Linha', nos: 4, eles: 8 },
-  { adversario: 'Cataúcho FC', nos: 4, eles: 6 },
-  { adversario: 'Mercenários FC', nos: 3, eles: 4 },
+  { data: '2026-12-12', adversario: 'Estação City', nos: 0, eles: 2 },
+  { data: '2026-11-28', adversario: 'Ousadia & Alegria', nos: 5, eles: 7 },
+  { data: '2026-11-21', adversario: 'Baianos FC', nos: 9, eles: 9 },
 ]
 
 const $ = (id) => document.getElementById(id)
