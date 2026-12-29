@@ -135,11 +135,14 @@ h2{ font-size:clamp(2.1rem,4.4vw,3.4rem); line-height:1; font-weight:800; font-s
 /* Conquista, resultados e história */
 .bloco{ padding-block:clamp(3rem,6vw,5.5rem); }
 .bloco>.miolo>h2{ margin-bottom:1.75rem; }
-.grade{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.35fr); gap:1.25rem; }
-.trofeu{ background:var(--metal); color:var(--noite); padding:clamp(1.5rem,3vw,2.5rem); display:flex; flex-direction:column; justify-content:flex-end; position:relative; overflow:hidden; min-height:21rem; border-radius:3px; }
-.trofeu svg{ position:absolute; right:-8%; top:-6%; width:78%; fill:none; stroke:#070d1f; stroke-opacity:.2; stroke-width:1.1; stroke-linecap:round; stroke-linejoin:round; }
-.trofeu h2{ position:relative; font-size:clamp(2.6rem,5.4vw,4.4rem); font-weight:900; font-stretch:72%; }
-.trofeu p{ position:relative; font-weight:600; margin-top:.6rem; line-height:1.4; }
+.grade{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.5rem clamp(1.5rem,4vw,3.5rem); align-items:start; }
+.historia{ padding-top:0; }
+.conquista{ position:relative; width:min(1500px,100%); margin:0 auto clamp(1.5rem,3vw,2.5rem); padding-top:clamp(5rem,9vw,8.5rem); }
+.conquista img{ width:100%; height:auto; -webkit-mask:linear-gradient(0deg,transparent,#000 16% 76%,transparent); mask:linear-gradient(0deg,transparent,#000 16% 76%,transparent); }
+.conquista::after{ content:""; position:absolute; inset:0; background:linear-gradient(90deg,var(--noite),transparent 9% 91%,var(--noite)); }
+.conquista .miolo{ position:absolute; z-index:1; inset:clamp(1rem,2.6vw,2.5rem) 0 auto; text-align:center; }
+.conquista h2{ font-size:clamp(3rem,10.5vw,10rem); font-weight:900; font-stretch:88%; line-height:.9; background:var(--metal); -webkit-background-clip:text; background-clip:text; color:transparent; padding-bottom:.06em; }
+.conquista p{ text-wrap:balance; font-size:clamp(1.05rem,1.8vw,1.5rem); font-weight:600; margin-top:.4rem; }
 .painel{ background:var(--marinho); border:1px solid var(--linha); border-radius:3px; padding:clamp(1.25rem,3vw,2.25rem); }
 .painel h2{ font-size:clamp(1.7rem,3vw,2.3rem); margin-bottom:1rem; }
 .resultados li{ display:grid; grid-template-columns:auto 1fr; align-items:center; gap:0 1.25rem; padding:.8rem 0; border-top:1px solid var(--linha); font-weight:600; font-size:1.1rem; line-height:1.3; }
@@ -149,13 +152,13 @@ h2{ font-size:clamp(2.1rem,4.4vw,3.4rem); line-height:1; font-weight:800; font-s
 .campanha div{ display:flex; flex-direction:column-reverse; line-height:1.2; }
 .campanha dd{ font-size:2.4rem; font-weight:800; font-stretch:78%; }
 .campanha dt{ color:var(--suave); }
-.destaques{ grid-column:1/-1; display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:1.25rem; }
+.destaques{ grid-column:1/-1; order:3; display:grid; grid-template-columns:repeat(auto-fit,minmax(15rem,1fr)); gap:1.25rem; }
 .destaques[hidden]{ display:none; }
 .destaques>div{ background:var(--marinho); border:1px solid var(--linha); border-radius:3px; padding:1.25rem 1.5rem; }
 .destaques h3{ font-size:1.35rem; font-weight:800; font-stretch:82%; margin-bottom:.4rem; }
 .destaques li{ display:flex; justify-content:space-between; padding:.45rem 0; border-top:1px solid var(--linha); }
 .destaques b{ color:var(--ouro); }
-.linha{ grid-column:1/-1; display:grid; grid-template-columns:repeat(4,1fr); gap:0 1.25rem; margin-top:1.5rem; }
+.linha{ display:grid; grid-template-columns:1fr 1fr; gap:2rem 1.25rem; padding-top:.5rem; }
 .linha li{ border-top:2px solid var(--linha); padding-top:1rem; position:relative; line-height:1.4; }
 .linha li::before{ content:""; position:absolute; top:-6px; left:0; width:10px; height:10px; background:var(--ouro); border-radius:50%; }
 .linha b{ display:block; color:var(--ouro); font-size:1.9rem; line-height:1.1; font-weight:800; font-stretch:78%; }
@@ -178,12 +181,14 @@ h2{ font-size:clamp(2.1rem,4.4vw,3.4rem); line-height:1; font-weight:800; font-s
 .visor button{ min-height:48px; padding:0 1.1rem 0 0; background:none; border:0; color:var(--ouro); font-weight:700; cursor:pointer; }
 
 /* Apoiadores */
-.apoio{ display:grid; grid-template-columns:repeat(auto-fill,minmax(15rem,1fr)); gap:.6rem; }
-.apoio li{ display:flex; }
-.apoio li>*{ flex:1; display:block; padding:1.1rem 1.2rem; text-decoration:none; background:var(--marinho); border:1px solid var(--linha); border-radius:3px; line-height:1.4; }
-.apoio a:hover{ border-color:var(--ouro); }
-.apoio strong{ display:block; font-size:1.2rem; font-weight:700; line-height:1.25; margin-bottom:.3rem; }
-.apoio span{ color:var(--suave); font-size:1rem; }
+.apoio{ display:grid; grid-template-columns:repeat(4,1fr); gap:.6rem; }
+.apoio li{ position:relative; aspect-ratio:5/3; display:flex; border-radius:3px; overflow:hidden; background:var(--marinho); transition:scale .35s cubic-bezier(.2,.8,.2,1); }
+.apoio li:first-child{ grid-area:span 2/span 2; aspect-ratio:auto; }
+.apoio li:has(a):hover{ scale:1.025; }
+.apoio a{ display:flex; width:100%; text-decoration:none; }
+.apoio img{ position:absolute; inset:0; width:100%; height:100%; object-fit:contain; padding:7% 8%; }
+.apoio .cheia img{ object-fit:cover; padding:0; }
+.apoio strong{ margin:auto; padding:.5rem 1rem; text-align:center; font-size:1.3rem; font-weight:700; line-height:1.2; text-wrap:balance; }
 
 /* Contato */
 .dupla{ display:grid; grid-template-columns:1fr 1fr; gap:2.5rem clamp(2rem,6vw,6rem); }
@@ -201,7 +206,6 @@ h2{ font-size:clamp(2.1rem,4.4vw,3.4rem); line-height:1; font-weight:800; font-s
 
 @media (max-width:900px){
   .dupla,.grade{ grid-template-columns:minmax(0,1fr); }
-  .linha{ grid-template-columns:1fr 1fr; gap:1.5rem 1.25rem; }
   .abrir-menu{ display:block; min-height:48px; background:none; border:0; font-weight:700; cursor:pointer; }
   .menu{ display:none; width:100%; flex-direction:column; gap:0; padding-bottom:1rem; }
   .menu.aberto{ display:flex; } .topo:has(.aberto){ background:var(--noite); }
@@ -223,8 +227,9 @@ h2{ font-size:clamp(2.1rem,4.4vw,3.4rem); line-height:1; font-weight:800; font-s
   .ficha-foto{ order:-1; min-height:0; } .ficha-foto>b{ font-size:44vw; } .ficha-foto .camisa{ left:27%; width:46%; top:12%; }
   .ficha-dados{ align-self:start; padding-block:1.25rem 2rem; } .ficha h2{ margin-bottom:1.25rem; }
   .ficha-numeros{ grid-template-columns:repeat(2,1fr); }
-  .trofeu{ min-height:17rem; }
-  .apoio{ grid-template-columns:1fr 1fr; } .apoio li>*{ padding:.9rem 1rem; } .apoio strong{ font-size:1.05rem; margin:0; } .apoio span{ display:none; }
+  .apoio{ grid-template-columns:1fr 1fr; } .apoio li:first-child{ aspect-ratio:5/3; } .apoio strong{ font-size:1.05rem; }
+  .conquista .miolo{ position:relative; inset:auto; padding-bottom:.5rem; } .conquista{ display:flex; flex-direction:column-reverse; } .conquista::after{ display:none; }
+  .conquista{ padding-top:0; } .conquista img{ margin-top:-1.5rem; } .conquista h2{ font-size:17vw; font-stretch:76%; }
   .galeria{ grid-template-columns:1fr 1fr; grid-auto-rows:40vw; }
 }
 @media (prefers-reduced-motion:reduce){ html{ scroll-behavior:auto; } .carta,.carta button,.pessoa img{ transition:none; } .nome text{ animation:none; } }
