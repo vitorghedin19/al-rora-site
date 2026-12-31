@@ -286,7 +286,7 @@ const ver = (i) => {
   $('visor-foto').src = f.src
   $('visor-foto').alt = f.alt
   $('visor-legenda').textContent = fotos[atual].dataset.legenda
-  if (!$('visor').open) $('visor').showModal()
+  if (!$('visor').open) { $('visor').showModal(); $('visor').focus() }
 }
 fotos.forEach((b, i) => (b.onclick = () => ver(i)))
 $('visor-antes').onclick = () => ver(atual - 1)

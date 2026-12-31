@@ -193,6 +193,7 @@ h2{ font-size:clamp(2.1rem,4.4vw,3.4rem); line-height:1; font-weight:800; font-s
 .galeria .alta{ grid-row:span 2; }
 .insta{ margin-top:2rem; }
 .visor{ margin:auto; border:0; padding:1rem; max-width:min(1100px,96vw); max-height:96dvh; background:var(--marinho); color:var(--branco); }
+.visor:focus{ outline:0; }
 .visor::backdrop{ background:#070d1fee; }
 .visor img{ max-height:75dvh; margin-inline:auto; }
 .visor p{ padding:.6rem 0; font-weight:600; }
